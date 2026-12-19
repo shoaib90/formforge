@@ -1,0 +1,22 @@
+{
+  "name": "formforge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Config-driven form and workflow builder with a separate runtime renderer",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

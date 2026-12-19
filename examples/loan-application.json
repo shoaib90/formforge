@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "loan-application",
+  "title": "Personal loan application",
+  "initialState": "applicant",
+  "states": {
+    "applicant": {
+      "title": "About you",
+      "form": {
+        "fields": [
+          { "id": "name", "type": "text", "label": "Full name", "validation": [{ "kind": "required" }, { "kind": "minLength", "value": 2 }] },
+          { "id": "email", "type": "email", "label": "Email", "validation": [{ "kind": "required" }] },
+          { "id": "age", "type": "number", "label": "Age", "validation": [{ "kind": "required" }, { "kind": "min", "value": 0 }] },
+          { "id": "state", "type": "select", "label": "State", "options": { "source": "states", "path": "data", "labelKey": "name", "valueKey": "code" } },
+          { "id": "city", "type": "select", "label": "City", "options": { "source": "cities", "dependsOn": ["state"] }, "visibleWhen": { "op": "notEmpty", "operand": { "field": "state" } } }
+        ]
+      }
+    },
+    "income": {
+      "title": "Income",
+      "form": {
+        "fields": [
+          { "id": "employment", "type": "radio", "label": "Employment", "options": { "static": [ { "label": "Salaried", "value": "salaried" }, { "label": "Self-employed", "value": "self" } ] }, "validation": [{ "kind": "required" }] },
+          { "id": "employer", "type": "text", "label": "Employer", "visibleWhen": { "op": "eq", "left": { "field": "employment" }, "right": "salaried" }, "validation": [{ "kind": "required" }] },
+          { "id": "monthlyIncome", "type": "number", "label": "Monthly income (INR)", "validation": [{ "kind": "required" }, { "kind": "min", "value": 1 }] }
+        ]
+      }
+    },
+    "approved": { "title": "You're pre-approved", "terminal": true },
+    "review": { "title": "We'll review your application", "terminal": true },
+    "ineligible": { "title": "Applicants must be 18 or older", "terminal": true }
+  },
+  "transitions": [
+    { "id": "to-income", "from": "applicant", "to": "income", "trigger": "submit", "when": { "op": "gte", "left": { "field": "age" }, "right": 18 } },
+    { "id": "too-young", "from": "applicant", "to": "ineligible", "trigger": "submit" },
+    { "id": "back", "from": "income", "to": "applicant", "trigger": "back" },
+    {
+      "id": "fast-track", "from": "income", "to": "approved", "trigger": "submit",
+      "when": { "op": "and", "all": [ { "op": "eq", "left": { "field": "employment" }, "right": "salaried" }, { "op": "gte", "left": { "field": "monthlyIncome" }, "right": 50000 } ] },
+      "actions": [ { "type": "setValue", "field": "decision", "value": "auto-approved" }, { "type": "emit", "event": "application.approved" } ]
+    },
+    { "id": "manual", "from": "income", "to": "review", "trigger": "submit", "actions": [ { "type": "setValue", "field": "decision", "value": "manual-review" } ] }
+  ],
+  "dataSources": {
+    "states": { "url": "/api/states" },
+    "cities": { "url": "/api/cities?state={{values.state}}" }
+  },
+  "layout": {
+    "applicant": { "x": 0, "y": 120 },
+    "income": { "x": 320, "y": 40 },
+    "ineligible": { "x": 320, "y": 260 },
+    "approved": { "x": 640, "y": 0 },
+    "review": { "x": 640, "y": 140 }
+  }
+}

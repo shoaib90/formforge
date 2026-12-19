@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "event-signup",
+  "title": "Meetup sign-up",
+  "initialState": "details",
+  "states": {
+    "details": {
+      "title": "Your details",
+      "form": {
+        "submitLabel": "Next",
+        "fields": [
+          { "id": "name", "type": "text", "label": "Name", "validation": [{ "kind": "required" }] },
+          { "id": "attending", "type": "toggle", "label": "Attending in person", "defaultValue": true },
+          { "id": "date", "type": "date", "label": "Session date", "visibleWhen": { "op": "eq", "left": { "field": "attending" }, "right": true }, "validation": [{ "kind": "required" }] },
+          { "id": "topics", "type": "multiselect", "label": "Topics you care about", "options": { "static": [ { "label": "React", "value": "react" }, { "label": "Build tools", "value": "build" }, { "label": "AI tooling", "value": "ai" } ] } }
+        ]
+      }
+    },
+    "consent": {
+      "title": "One more thing",
+      "form": { "submitLabel": "Sign up", "fields": [ { "id": "updates", "type": "checkbox", "label": "Email me about future meetups" } ] }
+    },
+    "done": { "title": "See you there", "terminal": true }
+  },
+  "transitions": [
+    { "id": "next", "from": "details", "to": "consent", "trigger": "submit" },
+    { "id": "back", "from": "consent", "to": "details", "trigger": "back" },
+    { "id": "finish", "from": "consent", "to": "done", "trigger": "submit" }
+  ],
+  "layout": { "details": { "x": 0, "y": 0 }, "consent": { "x": 300, "y": 0 }, "done": { "x": 600, "y": 0 } }
+}

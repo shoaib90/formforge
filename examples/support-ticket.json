@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "support-ticket",
+  "title": "Support ticket triage",
+  "initialState": "issue",
+  "states": {
+    "issue": {
+      "title": "What's wrong?",
+      "form": {
+        "fields": [
+          { "id": "category", "type": "radio", "label": "Category", "options": { "static": [ { "label": "Billing", "value": "billing" }, { "label": "Bug", "value": "bug" }, { "label": "Other", "value": "other" } ] }, "validation": [{ "kind": "required" }] },
+          { "id": "severity", "type": "select", "label": "Severity", "visibleWhen": { "op": "eq", "left": { "field": "category" }, "right": "bug" }, "options": { "static": [ { "label": "Blocking", "value": "p0" }, { "label": "Annoying", "value": "p2" } ] }, "validation": [{ "kind": "required" }] },
+          { "id": "summary", "type": "textarea", "label": "Describe it", "validation": [{ "kind": "required" }, { "kind": "minLength", "value": 10 }] },
+          { "id": "email", "type": "email", "label": "Reply-to email", "validation": [{ "kind": "required" }] }
+        ]
+      }
+    },
+    "escalated": { "title": "Escalated to on-call", "terminal": true },
+    "queued": { "title": "Ticket created", "terminal": true }
+  },
+  "transitions": [
+    { "id": "escalate", "from": "issue", "to": "escalated", "trigger": "submit", "when": { "op": "eq", "left": { "field": "severity" }, "right": "p0" }, "actions": [ { "type": "emit", "event": "pager.page" } ] },
+    { "id": "queue", "from": "issue", "to": "queued", "trigger": "submit" }
+  ],
+  "layout": { "issue": { "x": 0, "y": 60 }, "escalated": { "x": 320, "y": 0 }, "queued": { "x": 320, "y": 140 } }
+}

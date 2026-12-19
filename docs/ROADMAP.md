@@ -1,0 +1,16 @@
+# Roadmap
+
+Done:
+- Schema package: types, validator with paths, migrations (v0 -> v1)
+- Renderer: pure engine, React WorkflowRenderer, 10 built-in fields, plugin registry
+- Builder: Zustand store with undo/redo, React Flow canvas, palette, inspector, live preview, JSON export
+- 3 example configs, all validated and driven in tests (38 Vitest tests)
+
+Next:
+- Visual condition editor in the builder (today conditions are edited as JSON)
+- Drag to reorder fields in the inspector (store already supports `moveField`)
+- Highlight the node and field for each validator issue (paths are already there)
+- Example plugin package (`packages/plugin-rating`) wired into the builder palette
+- Builder component tests with Testing Library
+- Separate demo site route that renders configs with the renderer alone, to show bundle size difference
+- CI workflow (typecheck + test) and Vercel deploy
