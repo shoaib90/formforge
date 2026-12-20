@@ -21,6 +21,7 @@ flowchart LR
 | `packages/schema` | The contract: config types, a path-addressed validator, schema migrations. Zero runtime deps. |
 | `packages/renderer` | A framework-free engine (conditions, templating, remote options, validation, workflow steps) plus a React `WorkflowRenderer` and a plugin registry. |
 | `apps/builder` | Drag-and-drop builder: React Flow canvas of steps and transitions, field palette, inspector, live preview using the real renderer, JSON export. |
+| `agent/` | A Python service and MCP server that turns a plain-English request into a config, checked by the schema validator, with a 30-case eval set. See `agent/README.md`. |
 | `examples/` | Demo configs (loan application, support triage, meetup sign-up). Every one is also a test fixture. |
 | `docs/ARCHITECTURE.md` | The schema and the builder/renderer split, with the reasoning. |
 | `docs/DECISIONS.md` | Decision log: what was chosen and what lost. |
@@ -112,6 +113,12 @@ pnpm --filter @formforge/builder dev    # builder at http://localhost:5173
 - **The schema has its own hand-written validator** instead of Zod, to keep the
   contract package dependency-free and to return every issue with a path the builder
   can highlight.
+
+## AI agent
+
+`agent/` drafts configs from plain English with Claude, checks each draft with the
+same validator the builder uses, and repairs it from the validator's errors. It runs
+as an HTTP API or an MCP server. Details in `agent/README.md`.
 
 ## Status
 
