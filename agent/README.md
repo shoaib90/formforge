@@ -70,6 +70,10 @@ claude mcp add formforge -- /path/to/agent/.venv/bin/python -m formforge_agent.m
 
 `python -m formforge_agent.mcp_server --http` serves it over streamable HTTP on port 8001.
 
+To see a generated config, open the builder (`pnpm --filter @formforge/builder dev`), press
+**Paste JSON** and paste the agent's reply. The builder lays out the steps and lists any
+issues.
+
 ## Evals
 
 `evals/cases.json` holds 30 requests from lending, insurance, support and HR flows,

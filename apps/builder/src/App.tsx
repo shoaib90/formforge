@@ -14,6 +14,7 @@ import type { FieldSpec } from '@formforge/schema';
 import { builderStore, useBuilder } from './store';
 import { toGraph, type StateNodeData } from './graph';
 import { examples } from './examples';
+import { parseImport } from './importConfig';
 
 const registry = createRegistry<FieldComponent>([builtInFields]);
 
@@ -144,7 +145,21 @@ export function App() {
   const { nodes, edges } = useMemo(() => toGraph(config, issues, selection?.id), [config, issues, selection]);
   const [tab, setTab] = useState<'preview' | 'json' | 'issues'>('preview');
   const [previewKey, setPreviewKey] = useState(0);
+  const [paste, setPaste] = useState<{ text: string; error: string | null } | null>(null);
   const s = builderStore.getState();
+
+  const openPasted = () => {
+    if (!paste) return;
+    const result = parseImport(paste.text);
+    if (!result.ok) {
+      setPaste({ ...paste, error: result.error });
+      return;
+    }
+    s.load(result.config);
+    setPaste(null);
+    setTab(builderStore.getState().issues().length ? 'issues' : 'preview');
+    setPreviewKey((k) => k + 1);
+  };
 
   return (
     <div className="ff-app">
@@ -155,6 +170,7 @@ export function App() {
           <option value="">Load example…</option>
           {Object.keys(examples).map((k) => <option key={k} value={k}>{k}</option>)}
         </select>
+        <button onClick={() => setPaste(paste ? null : { text: '', error: null })}>Paste JSON</button>
         <button onClick={() => s.addState('New step', { x: 100, y: 200 })}>+ Step</button>
         <button onClick={s.undo}>Undo</button>
         <button onClick={s.redo}>Redo</button>
@@ -168,6 +184,22 @@ export function App() {
           Export JSON
         </button>
       </header>
+      {paste && (
+        <div className="ff-paste" role="dialog" aria-label="Paste a config">
+          <textarea
+            autoFocus
+            rows={10}
+            placeholder="Paste a FormForge config, or the agent's reply with its config inside"
+            value={paste.text}
+            onChange={(e) => setPaste({ text: e.target.value, error: null })}
+          />
+          <div className="ff-paste-actions">
+            <button onClick={openPasted} disabled={!paste.text.trim()}>Open</button>
+            <button onClick={() => setPaste(null)}>Cancel</button>
+            {paste.error && <small className="ff-error">{paste.error}</small>}
+          </div>
+        </div>
+      )}
       <main>
         <section className="ff-canvas">
           <ReactFlow

@@ -26,3 +26,7 @@ button.danger { color: var(--danger); }
 pre { font-size: 11px; white-space: pre-wrap; }
 li.warning { color: #a16207; }
 li.error { color: var(--danger); }
+
+.ff-paste { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.ff-paste textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
+.ff-paste-actions { display: flex; gap: 8px; align-items: center; }

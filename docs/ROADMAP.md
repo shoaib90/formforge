@@ -5,6 +5,7 @@ Done:
 - Renderer: pure engine, React WorkflowRenderer, 10 built-in fields, plugin registry
 - Builder: Zustand store with undo/redo, React Flow canvas, palette, inspector, live preview, JSON export
 - 3 example configs, all validated and driven in tests (38 Vitest tests)
+- Builder: Paste JSON opens any config, including the agent's reply, with automatic layout
 - Agent: plain English to validated config with Claude, HTTP API, MCP server, 30-case eval set (`agent/`)
 
 Next:
